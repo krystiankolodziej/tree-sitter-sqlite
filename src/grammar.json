@@ -6863,7 +6863,7 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "NOT"
+                          "name": "NO"
                         },
                         {
                           "type": "SYMBOL",

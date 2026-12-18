@@ -1,0 +1,122 @@
+================================================================================
+stmt.select.window-frame
+================================================================================
+
+SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE NO OTHERS) FROM t;
+SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE CURRENT ROW) FROM t;
+SELECT sum(x) OVER (ORDER BY y GROUPS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP) FROM t;
+SELECT sum(x) OVER (ORDER BY y RANGE UNBOUNDED PRECEDING EXCLUDE TIES) FROM t;
+
+--------------------------------------------------------------------------------
+
+(sql_stmt_list
+  (sql_stmt
+    (select_stmt
+      (select_core
+        (SELECT)
+        (result_column
+          (function_name
+            (identifier))
+          (identifier)
+          (over_clause
+            (OVER)
+            (ORDER)
+            (BY)
+            (ordering_term
+              (identifier))
+            (frame_spec
+              (ROWS)
+              (BETWEEN)
+              (numeric_literal)
+              (PRECEDING)
+              (AND)
+              (numeric_literal)
+              (FOLLOWING)
+              (EXCLUDE)
+              (NO)
+              (OTHERS))))
+        (from_clause
+          (FROM)
+          (table_or_subquery
+            (identifier))))))
+  (sql_stmt
+    (select_stmt
+      (select_core
+        (SELECT)
+        (result_column
+          (function_name
+            (identifier))
+          (identifier)
+          (over_clause
+            (OVER)
+            (ORDER)
+            (BY)
+            (ordering_term
+              (identifier))
+            (frame_spec
+              (ROWS)
+              (BETWEEN)
+              (numeric_literal)
+              (PRECEDING)
+              (AND)
+              (numeric_literal)
+              (FOLLOWING)
+              (EXCLUDE)
+              (CURRENT)
+              (ROW))))
+        (from_clause
+          (FROM)
+          (table_or_subquery
+            (identifier))))))
+  (sql_stmt
+    (select_stmt
+      (select_core
+        (SELECT)
+        (result_column
+          (function_name
+            (identifier))
+          (identifier)
+          (over_clause
+            (OVER)
+            (ORDER)
+            (BY)
+            (ordering_term
+              (identifier))
+            (frame_spec
+              (GROUPS)
+              (BETWEEN)
+              (CURRENT)
+              (ROW)
+              (AND)
+              (UNBOUNDED)
+              (FOLLOWING)
+              (EXCLUDE)
+              (GROUP))))
+        (from_clause
+          (FROM)
+          (table_or_subquery
+            (identifier))))))
+  (sql_stmt
+    (select_stmt
+      (select_core
+        (SELECT)
+        (result_column
+          (function_name
+            (identifier))
+          (identifier)
+          (over_clause
+            (OVER)
+            (ORDER)
+            (BY)
+            (ordering_term
+              (identifier))
+            (frame_spec
+              (RANGE)
+              (UNBOUNDED)
+              (PRECEDING)
+              (EXCLUDE)
+              (TIES))))
+        (from_clause
+          (FROM)
+          (table_or_subquery
+            (identifier)))))))

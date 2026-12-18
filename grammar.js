@@ -966,7 +966,7 @@ module.exports = grammar({
 					seq(
 						$.EXCLUDE,
 						choice(
-							seq($.NOT, $.OTHERS),
+							seq($.NO, $.OTHERS),
 							seq($.CURRENT, $.ROW),
 							$.GROUP,
 							$.TIES,
